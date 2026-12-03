@@ -1,0 +1,48 @@
+body.ss-no-indent-guides :is(.markdown-source-view, .markdown-rendered) {
+  --indentation-guide-width: 0px;
+  --indentation-guide-width-active: 0px;
+}
+
+.markdown-source-view.mod-cm6 .cm-editor {
+  --ss-line-number-emphasis: color-mix(in srgb, var(--text-normal) 65%, var(--text-accent));
+  caret-color: var(--ss-caret, var(--caret-color));
+}
+
+.markdown-source-view.mod-cm6 .cm-cursor {
+  border-left-color: var(--ss-caret, var(--caret-color));
+}
+
+.markdown-source-view.mod-cm6 .cm-focused .cm-line.cm-active:not(.HyperMD-codeblock) {
+  background-color: var(--ss-active-line, color-mix(in srgb, var(--text-normal) 4%, transparent));
+}
+
+.markdown-source-view.mod-cm6 .cm-focused .cm-line.cm-active.HyperMD-codeblock {
+  box-shadow: inset 0 0 0 50vmax color-mix(in srgb, var(--ss-syntax-plain) 2.5%, transparent);
+}
+
+body:not(.ss-no-active-line) .markdown-source-view.mod-cm6 .cm-focused .cm-lineNumbers .cm-gutterElement:is(.cm-active, .cm-activeLineGutter) {
+  color: var(--ss-line-number-emphasis);
+}
+
+body.ss-no-active-line .markdown-source-view.mod-cm6 .cm-focused .cm-line.cm-active {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.cm-s-obsidian .cm-line:not(.HyperMD-codeblock) span.cm-formatting:not(.hmd-hidden-token, .cm-formatting-quote) {
+  color: var(--ss-delimiter, var(--ss-base-delimiter));
+}
+
+body.ss-delimiter-active .cm-s-obsidian .cm-active:not(.HyperMD-codeblock) span.cm-formatting:not(.hmd-hidden-token, .cm-formatting-quote) {
+  color: var(--ss-delimiter-emphasis, var(--link-color));
+}
+
+@media (hover: hover) {
+  .markdown-source-view.mod-cm6 .cm-lineNumbers .cm-gutterElement:is(:hover, .ss-hovered-line-number) {
+    color: var(--ss-line-number-emphasis);
+  }
+
+  body.ss-delimiter-hover .cm-s-obsidian .cm-line:hover:not(.HyperMD-codeblock) span.cm-formatting:not(.hmd-hidden-token, .cm-formatting-quote) {
+    color: var(--ss-delimiter-emphasis, var(--link-color));
+  }
+}

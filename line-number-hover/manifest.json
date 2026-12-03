@@ -1,0 +1,9 @@
+{
+  "id": "soft-syntax-line-number-hover",
+  "name": "Soft Syntax Line Number Hover",
+  "version": "1.0.0",
+  "minAppVersion": "1.12.7",
+  "description": "Emphasizes the existing line number under the pointer in Markdown editors.",
+  "author": "Martin Nacimiento",
+  "isDesktopOnly": true
+}

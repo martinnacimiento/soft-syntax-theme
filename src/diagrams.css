@@ -1,0 +1,22 @@
+/* Obsidian 1.15+ passes these variables to its Pele renderer. */
+.mermaid {
+  --mermaid-line-color: var(--text-muted);
+  --mermaid-border-color: color-mix(in srgb, var(--text-muted) 62%, var(--ss-base-quote-rule));
+  --mermaid-surface: color-mix(in srgb, var(--background-secondary) 74%, var(--mermaid-background));
+  --mermaid-surface-alt: var(--background-secondary);
+  --mermaid-radius: 3px;
+
+  --mermaid-accent: var(--ss-base-link);
+  --mermaid-critical: var(--ss-base-callout-red);
+  --mermaid-error: var(--ss-base-callout-red);
+
+  /* Keep the categorical palette distinct, using the same tones as Markdown and callouts. */
+  --mermaid-color-1: var(--ss-base-link);
+  --mermaid-color-2: var(--ss-base-italic);
+  --mermaid-color-3: var(--ss-base-inline-fg);
+  --mermaid-color-4: var(--ss-base-callout-red);
+  --mermaid-color-5: var(--ss-base-callout-teal);
+  --mermaid-color-6: var(--ss-base-bold);
+  --mermaid-color-7: var(--ss-base-bold-italic);
+  --mermaid-color-8: var(--ss-base-delimiter);
+}

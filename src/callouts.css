@@ -1,0 +1,91 @@
+/* Use theme tones independently of Obsidian's version-specific --callout-color format. */
+.callout {
+  --ss-callout-tone: var(--ss-base-link);
+  --ss-callout-title: var(--text-normal);
+}
+
+.callout:where([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"],
+               [data-callout="tip"], [data-callout="hint"]) {
+  --ss-callout-tone: var(--ss-base-callout-teal);
+}
+
+.callout:where([data-callout="success"], [data-callout="check"], [data-callout="done"]) {
+  --ss-callout-tone: var(--ss-base-inline-fg);
+}
+
+.callout:where([data-callout="question"], [data-callout="help"], [data-callout="faq"],
+               [data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) {
+  --ss-callout-tone: var(--ss-base-italic);
+}
+
+.callout:where([data-callout="failure"], [data-callout="fail"], [data-callout="missing"],
+               [data-callout="danger"], [data-callout="error"], [data-callout="bug"]) {
+  --ss-callout-tone: var(--ss-base-callout-red);
+}
+
+.callout:where([data-callout="important"], [data-callout="example"]) {
+  --ss-callout-tone: var(--ss-base-bold);
+}
+
+.callout:where([data-callout="quote"], [data-callout="cite"]) {
+  --ss-callout-tone: var(--ss-base-quote);
+}
+
+.callout:where([data-callout="warning"], [data-callout="caution"], [data-callout="attention"],
+               [data-callout="failure"], [data-callout="fail"], [data-callout="missing"],
+               [data-callout="danger"], [data-callout="error"], [data-callout="bug"]) {
+  --ss-callout-title: var(--ss-callout-ink);
+}
+
+:is(.markdown-rendered, .markdown-source-view) .callout {
+  --ss-callout-accent: color-mix(in srgb, var(--ss-callout-tone) var(--ss-callout-saturation, 65%), var(--text-muted));
+  --ss-callout-ink: color-mix(in srgb, var(--ss-callout-accent) 75%, var(--text-normal));
+  --ss-callout-icon-width: 1em;
+  --ss-callout-title-gap: 0.45em;
+  --ss-callout-indent: 0em;
+  --callout-radius: 0;
+  --callout-padding: 0.25em 0;
+  --callout-title-padding: 0;
+  --callout-title-color: var(--ss-callout-title);
+  --callout-title-weight: 600;
+  --callout-content-padding: 0.25em 0 0 var(--ss-callout-indent);
+  --callout-blend-mode: normal;
+  border: 0;
+  border-inline-start: 1px solid var(--ss-base-quote-rule);
+  padding-inline-start: 0.8em;
+  background-color: transparent;
+}
+
+:is(.markdown-rendered, .markdown-source-view) .callout:has(> .callout-title > .callout-icon svg) {
+  --ss-callout-indent: calc(var(--ss-callout-icon-width) + var(--ss-callout-title-gap));
+}
+
+:is(.markdown-rendered, .markdown-source-view) .callout-title {
+  gap: var(--ss-callout-title-gap);
+}
+
+:is(.markdown-rendered, .markdown-source-view) .callout-icon {
+  --icon-size: var(--ss-callout-icon-width);
+  inline-size: var(--ss-callout-icon-width);
+  margin-block-start: calc((1lh - var(--ss-callout-icon-width)) / 2);
+}
+
+:is(.markdown-rendered, .markdown-source-view) .callout-icon .svg-icon {
+  color: var(--ss-callout-ink);
+}
+
+:is(.markdown-rendered, .markdown-source-view) .callout-fold .svg-icon {
+  color: var(--text-muted);
+}
+
+:is(.markdown-rendered, .markdown-source-view) .callout-content:empty {
+  --callout-content-padding: 0;
+}
+
+:is(.markdown-rendered, .markdown-source-view) .callout-content > :first-child {
+  margin-block-start: 0;
+}
+
+:is(.markdown-rendered, .markdown-source-view) .callout-content > :last-child {
+  margin-block-end: 0;
+}

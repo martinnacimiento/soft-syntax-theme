@@ -1,0 +1,89 @@
+:is(.markdown-rendered, .markdown-source-view) {
+  --bold-color: var(--ss-bold, var(--ss-base-bold));
+  --italic-color: var(--ss-italic, var(--ss-base-italic));
+  --link-color: var(--ss-link, var(--ss-base-link));
+  --link-color-hover: color-mix(in srgb, var(--link-color) 76%, var(--text-normal));
+  --link-external-color: var(--ss-external-link, var(--ss-base-external-link));
+  --link-external-color-hover: color-mix(in srgb, var(--link-external-color) 76%, var(--text-normal));
+  --link-decoration: underline;
+  --link-external-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-color: var(--ss-unresolved-link, color-mix(in srgb, var(--link-color) 63%, var(--text-muted)));
+  --link-unresolved-opacity: 1;
+  --tag-color: var(--ss-tag-fg, var(--ss-base-tag-fg));
+  --tag-color-hover: var(--link-color-hover);
+  --tag-background: var(--ss-tag-bg, var(--ss-base-tag-bg));
+  --tag-background-hover: color-mix(in srgb, var(--tag-background) 90%, var(--tag-color));
+  --tag-radius: var(--ss-tag-radius, 4px);
+  --tag-corner-shape: round;
+  --tag-padding-x: 0.42em;
+  --tag-padding-y: 0.08em;
+  --tag-size: 0.86em;
+  --tag-weight: 500;
+  --text-highlight-bg: var(--ss-highlight, var(--ss-base-highlight));
+  --blockquote-color: var(--ss-quote, var(--ss-base-quote));
+  --blockquote-border-color: var(--ss-quote-rule, var(--ss-base-quote-rule));
+  --blockquote-border-thickness: var(--ss-quote-width, 2px);
+  --list-marker-color: var(--ss-list-marker, var(--text-muted));
+  --list-indent: var(--ss-list-indent, 2em);
+  --checkbox-color: var(--ss-checkbox-fill, var(--interactive-accent));
+  --checkbox-border-color: var(--ss-checkbox-rule, var(--text-faint));
+  --table-border-color: var(--ss-table-rule, var(--background-modifier-border));
+  --table-outer-border-width: 0;
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-column-alt-background: transparent;
+  --table-row-alt-background: transparent;
+  --table-header-background: var(--background-secondary);
+  --table-header-weight: 600;
+  --indentation-guide-color: var(--background-modifier-border);
+  --indentation-guide-color-active: var(--ss-base-quote-rule);
+  --heading-spacing: var(--ss-heading-spacing, 1.45em);
+  --p-spacing: var(--ss-paragraph-spacing, 0.8rem);
+}
+
+:is(.markdown-preview-view, .markdown-source-view) {
+  --inline-title-size: 1.55em;
+  --inline-title-weight: var(--ss-heading-weight, 600);
+}
+
+.markdown-rendered {
+  --font-text: var(--ss-reading-font, var(--font-text-override), var(--font-text-theme), var(--font-default));
+  --font-text-size: var(--ss-reading-size, var(--ss-body-size, var(--ss-native-text-size)));
+  --line-height-normal: var(--ss-reading-leading, var(--ss-line-height, 1.65));
+  letter-spacing: var(--ss-reading-letter-spacing, var(--ss-letter-spacing, 0em));
+}
+
+.markdown-source-view {
+  --font-text: var(--ss-editor-font, var(--font-text-override), var(--font-text-theme), var(--font-default));
+  --font-text-size: var(--ss-editor-size, var(--ss-body-size, var(--ss-native-text-size)));
+  --line-height-normal: var(--ss-editor-leading, var(--ss-line-height, 1.65));
+  letter-spacing: var(--ss-editor-letter-spacing, var(--ss-letter-spacing, 0em));
+}
+
+.markdown-rendered :is(strong em, em strong),
+.markdown-source-view .cm-strong.cm-em:not(.cm-formatting) {
+  color: var(--ss-bold-italic, var(--ss-base-bold-italic));
+}
+
+:is(.markdown-rendered, .markdown-source-view) :is(.internal-link, .external-link, .cm-underline) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.markdown-rendered mark:not([class]),
+.cm-s-obsidian span.cm-highlight:not([class*="cm-highlight-"], .obsidian-search-match-highlight) {
+  background-color: var(--ss-highlight, var(--ss-base-highlight));
+  color: var(--ss-highlight-text, var(--ss-base-highlight-text));
+}
+
+.markdown-rendered :is(del, s),
+.markdown-source-view .cm-strikethrough:not(.cm-formatting) {
+  color: var(--ss-strike, var(--text-muted));
+  text-decoration-thickness: 1px;
+}
+
+.markdown-rendered blockquote {
+  padding-inline-start: 1em;
+}

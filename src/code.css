@@ -1,0 +1,132 @@
+/* A code surface resolves its palette independently of the note and app. */
+:is(.markdown-rendered pre, .markdown-source-view .HyperMD-codeblock, .markdown-source-view .HyperMD-codeblock-bg) {
+  --code-background: var(--ss-code-bg, var(--ss-palette-surface));
+  --code-border-color: var(--ss-code-border, color-mix(in srgb, var(--ss-syntax-plain) 18%, var(--code-background)));
+  --code-border-width: var(--ss-code-border-width, 1px);
+  --code-radius: var(--ss-code-radius, 6px);
+  --code-normal: var(--ss-syntax-plain);
+  --code-size: var(--ss-code-size, 0.87em);
+  --font-monospace: var(--ss-block-font, var(--font-monospace-override), var(--font-monospace-theme), var(--font-monospace-default));
+  color-scheme: var(--ss-palette-scheme);
+  color: var(--code-normal);
+  font-variant-ligatures: var(--ss-ligatures, none);
+  line-height: var(--ss-code-leading, 1.6);
+  letter-spacing: normal;
+  tab-size: var(--ss-tab-size, 4);
+}
+
+.markdown-rendered pre {
+  padding: var(--ss-code-pad-y, 0.85em) var(--ss-code-pad-x, 1em);
+  white-space: var(--ss-reading-code-wrap, pre);
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+.markdown-rendered pre code {
+  color: var(--code-normal);
+  white-space: inherit;
+}
+
+body.ss-code-wrap .markdown-rendered pre {
+  --ss-reading-code-wrap: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock:not(.HyperMD-list-line) {
+  padding-inline: var(--ss-code-pad-x, 1em);
+}
+
+/* Let CodeMirror measure its usual row boxes. Only the fence rows get extra inset. */
+.markdown-source-view .HyperMD-codeblock-begin { padding-block-start: var(--ss-code-pad-y, 0.85em); }
+.markdown-source-view .HyperMD-codeblock-end { padding-block-end: var(--ss-code-pad-y, 0.85em); }
+
+.markdown-rendered button.copy-code-button,
+.markdown-source-view.mod-cm6 .code-block-flair {
+  color: var(--ss-syntax-comment);
+  background-color: var(--ss-code-bg, var(--ss-palette-surface));
+  border-radius: var(--ss-code-radius, 6px);
+  font-size: var(--ss-copy-size, 0.72rem);
+  --icon-size: var(--ss-copy-icon-size, 14px);
+}
+
+.markdown-rendered button.copy-code-button:is(:hover, :focus-visible),
+.markdown-source-view.mod-cm6 .code-block-flair:hover {
+  color: var(--ss-syntax-plain);
+  background-color: color-mix(in srgb, var(--ss-syntax-plain) 12%, var(--ss-code-bg, var(--ss-palette-surface)));
+}
+
+/* Opacity keeps the native copy button available in sequential keyboard navigation. */
+.markdown-rendered pre:not(:hover) > button.copy-code-button {
+  display: block;
+  opacity: 0;
+}
+.markdown-rendered pre:focus-within > button.copy-code-button,
+.is-mobile .markdown-rendered pre > button.copy-code-button,
+body.ss-copy-visible .markdown-rendered pre > button.copy-code-button {
+  opacity: 1;
+}
+
+body.ss-code-labels .markdown-rendered pre:has(> code[class*="language-"]) {
+  padding-block-start: calc(var(--ss-code-pad-y, 0.85em) + 1.45rem);
+}
+
+body.ss-code-labels .markdown-rendered pre:has(> code[class*="language-"])::before {
+  content: var(--ss-language-label, "Code");
+  display: block;
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-start: var(--ss-code-pad-x, 1em);
+  color: var(--ss-syntax-comment);
+  font: 500 0.72rem / 1.2 var(--font-interface);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Inline decoration remains local to Markdown so fenced and indented code keep their own roles. */
+body {
+  --ss-inline-style-bg: var(--ss-inline-bg, var(--ss-base-inline-bg));
+  --ss-inline-style-rule: transparent;
+  --ss-inline-style-pad: 0.3em;
+}
+body.ss-inline-color {
+  --ss-inline-style-bg: transparent;
+  --ss-inline-style-pad: 0em;
+}
+body.ss-inline-outline { --ss-inline-style-rule: var(--ss-inline-border, var(--ss-base-inline-border)); }
+body.ss-inline-tint {
+  --ss-inline-style-bg: color-mix(in srgb, var(--ss-inline-fg, var(--ss-base-inline-fg)) 13%, var(--ss-inline-bg, var(--background-primary)));
+}
+body.ss-inline-terminal {
+  --ss-inline-style-bg: var(--ss-inline-bg, var(--ss-base-inline-bg));
+  --ss-inline-style-rule: var(--ss-inline-border, var(--ss-base-inline-border));
+  --ss-inline-tone: var(--ss-base-terminal);
+  --ss-inline-style-weight: 550;
+}
+
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian .cm-line:not(.HyperMD-codeblock) > span.cm-inline-code:not(.cm-formatting, .cm-hmd-indented-code, .obsidian-search-match-highlight, .hmd-hidden-token) {
+  color: var(--ss-inline-fg, var(--ss-inline-tone, var(--ss-base-inline-fg)));
+  background-color: var(--ss-inline-style-bg);
+  border: 0;
+  border-radius: var(--ss-inline-radius, 4px);
+  box-shadow: inset 0 0 0 1px var(--ss-inline-style-rule);
+  box-decoration-break: clone;
+  font-size: var(--ss-inline-size, 0.88em);
+  font-weight: var(--ss-inline-weight, var(--ss-inline-style-weight, 450));
+  font-variant-ligatures: var(--ss-ligatures, none);
+  letter-spacing: normal;
+  padding: 0.1em var(--ss-inline-pad, var(--ss-inline-style-pad));
+  vertical-align: baseline;
+}
+
+.markdown-rendered :not(pre) > code:hover,
+.cm-s-obsidian .cm-line:not(.HyperMD-codeblock) > span.cm-inline-code:not(.cm-formatting, .cm-hmd-indented-code, .obsidian-search-match-highlight, .hmd-hidden-token):hover {
+  background-color: color-mix(in srgb, var(--ss-inline-style-bg), var(--ss-inline-fg, var(--ss-base-inline-fg)) 12%);
+}
+
+.cm-s-obsidian .cm-line:not(.HyperMD-codeblock) > span.cm-formatting.cm-inline-code:not(.hmd-hidden-token) {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: var(--ss-inline-size, 0.88em);
+}

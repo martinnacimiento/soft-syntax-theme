@@ -1,0 +1,82 @@
+body {
+  --ss-system: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ss-plex: "IBM Plex Sans", var(--ss-system);
+  --ss-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-interface-theme: var(--ss-interface-font, var(--ss-system));
+  --font-text-theme: var(--ss-content-font, var(--ss-plex));
+  --font-monospace-theme: var(--ss-mono-font, var(--ss-mono));
+  --ss-native-text-size: var(--font-text-size, 16px);
+  --font-weight: var(--ss-body-weight, 400);
+  --bold-modifier: var(--ss-bold-modifier, 250);
+  --italic-weight: var(--ss-italic-weight, var(--font-weight));
+  --file-line-width: var(--ss-line-width, 720px);
+  --nav-item-size: var(--font-ui-small);
+  --ss-nav-block: 4px;
+}
+
+body.ss-sidebar-compact { --ss-nav-block: 2px; }
+body.ss-sidebar-roomy { --ss-nav-block: 7px; }
+
+.nav-files-container {
+  padding-inline: var(--ss-interface-spacing, 8px);
+}
+
+.nav-files-container :is(.nav-file-title, .nav-folder-title) {
+  padding-block: var(--ss-nav-block);
+}
+
+body.ss-explorer-depth-guides .nav-files-container {
+  --ss-guide-1: color-mix(in srgb, var(--ss-base-link) 76%, var(--background-secondary));
+  --ss-guide-2: color-mix(in srgb, var(--ss-base-italic) 76%, var(--background-secondary));
+  --ss-guide-3: color-mix(in srgb, var(--ss-base-inline-fg) 76%, var(--background-secondary));
+  --ss-guide-4: color-mix(in srgb, var(--ss-base-bold) 76%, var(--background-secondary));
+  --ss-guide-5: color-mix(in srgb, var(--ss-base-callout-teal) 76%, var(--background-secondary));
+}
+
+/* Resolve the inherited palette at the folder, then pass it on one step rotated.
+   The children container draws the native guide, so the cycle works at any depth. */
+body.ss-explorer-depth-guides .nav-files-container .nav-folder:where(:not(.mod-root)) {
+  --ss-guide-current: var(--ss-guide-1);
+  --ss-guide-next-1: var(--ss-guide-2);
+  --ss-guide-next-2: var(--ss-guide-3);
+  --ss-guide-next-3: var(--ss-guide-4);
+  --ss-guide-next-4: var(--ss-guide-5);
+  --ss-guide-next-5: var(--ss-guide-1);
+}
+
+body.ss-explorer-depth-guides .nav-files-container .nav-folder:where(:not(.mod-root)) > .nav-folder-children {
+  --nav-indentation-guide-color: var(--ss-guide-current);
+  --ss-guide-1: var(--ss-guide-next-1);
+  --ss-guide-2: var(--ss-guide-next-2);
+  --ss-guide-3: var(--ss-guide-next-3);
+  --ss-guide-4: var(--ss-guide-next-4);
+  --ss-guide-5: var(--ss-guide-next-5);
+}
+
+body:is(.theme-dark, .theme-light) {
+  --background-primary: var(--ss-page, var(--ss-base-page));
+  --background-primary-alt: var(--background-secondary);
+  --background-secondary: var(--ss-sidebar, var(--ss-base-sidebar));
+  --background-secondary-alt: var(--background-secondary);
+  --background-modifier-hover: var(--ss-base-hover);
+  --background-modifier-border: var(--ss-border, var(--ss-base-border));
+  --background-modifier-border-hover: var(--ss-base-quote-rule);
+  --text-normal: var(--ss-text, var(--ss-base-text));
+  --text-muted: var(--ss-muted, var(--ss-base-muted));
+  --text-faint: var(--ss-faint, var(--ss-base-faint));
+  --interactive-accent: var(--ss-accent, var(--ss-base-accent));
+  --interactive-accent-hover: color-mix(in srgb, var(--interactive-accent) 85%, var(--text-normal));
+  --text-on-accent: var(--background-primary);
+  --checkbox-marker-color: var(--text-on-accent);
+  --text-accent: var(--ss-link, var(--ss-base-link));
+  --text-accent-hover: color-mix(in srgb, var(--text-accent) 78%, var(--text-normal));
+  --text-selection: color-mix(in srgb, var(--interactive-accent) 26%, var(--background-primary));
+  --caret-color: var(--text-normal);
+}
+
+@media (forced-colors: active) {
+  body:is(.theme-dark, .theme-light) {
+    --text-selection: Highlight;
+    --caret-color: CanvasText;
+  }
+}
