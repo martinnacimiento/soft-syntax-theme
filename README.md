@@ -14,6 +14,15 @@ An Obsidian theme for working in Markdown. Soft Syntax pairs a quiet workspace w
 
 To install from source, create the `Soft Syntax` folder and copy [theme.css](theme.css) and [manifest.json](manifest.json) into it. Repeat the installation for each vault where you want to use the theme.
 
+### Install the fonts (optional)
+
+Soft Syntax uses local fonts. To match the screenshots, download and install these families on your system if you don’t already have them. The theme uses your system’s sans-serif and monospace fonts as fallbacks.
+
+- **IBM Plex Sans** for notes and headings. [Download from Google Fonts](https://fonts.google.com/specimen/IBM+Plex+Sans)
+- **JetBrains Mono** for inline code and code blocks. [Download from JetBrains](https://www.jetbrains.com/lp/mono/)
+
+On macOS, unzip the downloads, open the font files in Finder, and click **Install** in Font Book. Quit and reopen Obsidian after installing. To use the theme’s font choices, clear any custom **Text font** or **Monospace font** overrides in **Settings → Appearance**. [Apple’s Font Book instructions](https://support.apple.com/guide/font-book/fntbk1000/mac)
+
 ## Appearances
 
 | Classic Light | Warm Light |
@@ -35,8 +44,6 @@ The theme works with its defaults. To customize it, install and enable [Style Se
 | **Inline code** | Five treatments, including subtle background, color only, and thin outline. |
 | **Code blocks** | Eleven explicit palettes, including GitHub, Nord, and Catppuccin. You can also follow the app appearance, override token colors, or wrap code in Reading View. |
 | **Editor** | Active-line highlight, caret color, visible Markdown delimiters, and indentation guides. |
-
-The default font families are **IBM Plex Sans** and **JetBrains Mono**. Soft Syntax uses local fonts and falls back to the platform’s sans-serif and monospace fonts. Clear stale font overrides in Obsidian’s **Appearance** settings if you want the theme’s defaults.
 
 ### Editor and diagram details
 
